@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmailListController;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\SubscriberController;
 
 Route::get('/', function () {
     Auth::loginUsingId(1);
@@ -18,9 +19,14 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::get('/email-lists', [EmailListController::class, 'index'])->name('email-lists.index');
-    Route::get('/email-lists/create', [EmailListController::class, 'create'])->name('email-lists.create');
-    Route::post('/email-lists/store', [EmailListController::class, 'store'])->name('email-lists.store');
+    Route::get('/email-list', [EmailListController::class, 'index'])->name('email-list.index');
+    Route::get('/email-list/create', [EmailListController::class, 'create'])->name('email-list.create');
+    Route::post('/email-list/create', [EmailListController::class, 'store']);
+
+    Route::get('/email-list/{emailList}/subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
+    Route::get('/email-list/{emailList}/subscribers/create', [SubscriberController::class, 'create'])->name('subscribers.create');
+    Route::post('/email-list/{emailList}/subscribers/create', [SubscriberController::class, 'store']);
+    Route::delete('/email-list/{emailList}/subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
 
 });
 

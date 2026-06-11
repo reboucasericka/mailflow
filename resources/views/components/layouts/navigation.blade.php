@@ -15,7 +15,7 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('email-lists.index')" :active="request()->routeIs('email-lists.*')">
+                    <x-nav-link :href="route('email-list.index')" :active="request()->routeIs('email-list.*')">
                         {{ __('Email Lists') }}
                     </x-nav-link>
                 </div>
@@ -83,7 +83,7 @@
             </x-responsive-nav-link>
 
 
-            <x-responsive-nav-link :href="route('email-lists.index')" :active="request()->routeIs('email-lists.*')">
+            <x-responsive-nav-link :href="route('email-list.index')" :active="request()->routeIs('email-list.*')">
                 {{ __('Email Lists') }}
             </x-responsive-nav-link>
         </div>
